@@ -1,0 +1,54 @@
+db_uri: mongodb://mongodb:27017/open5gs
+
+logger:
+  file: /var/log/open5gs/open5gs.log
+  level: info
+
+amf:
+  sbi:
+    - addr: 0.0.0.0
+      port: 7777
+  ngap:
+    - addr: 0.0.0.0
+  guami:
+    - plmn_id:
+        mcc: 310
+        mnc: 150
+      amf_id:
+        region: 2
+        set: 1
+  tai:
+    - plmn_id:
+        mcc: 310
+        mnc: 150
+      tac: 1
+  plmn_support:
+    - plmn_id:
+        mcc: 310
+        mnc: 150
+      s_nssai:
+        - sst: 1
+
+smf:
+  sbi:
+    - addr: 0.0.0.0
+      port: 7777
+  pfcp:
+    - addr: 0.0.0.0
+  subnet:
+    - addr: 10.45.0.1/16
+      dnn: internet
+
+upf:
+  pfcp:
+    - addr: 0.0.0.0
+  gtpu:
+    - addr: 0.0.0.0
+  subnet:
+    - addr: 10.45.0.1/16
+      dnn: internet
+
+nrf:
+  sbi:
+    - addr: 0.0.0.0
+      port: 7777

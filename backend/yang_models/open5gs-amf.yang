@@ -1,0 +1,111 @@
+module open5gs-amf {
+  namespace "urn:open5gs:amf";
+  prefix "o5g-amf";
+
+  organization "Open5GS";
+  description "YANG model for Open5GS AMF configuration";
+
+  revision 2024-01-01 {
+    description "Initial revision";
+  }
+
+  container amf {
+    description "AMF Network Function";
+    
+    leaf id {
+      type string;
+      description "AMF identifier";
+    }
+
+    container guami {
+      description "Globally Unique AMF ID";
+      
+      container plmn-id {
+        leaf mcc {
+          type string {
+            pattern "[0-9]{3}";
+          }
+          description "Mobile Country Code";
+        }
+        leaf mnc {
+          type string {
+            pattern "[0-9]{2,3}";
+          }
+          description "Mobile Network Code";
+        }
+      }
+      
+      leaf amf-region-id {
+        type string;
+        description "AMF Region ID";
+      }
+      
+      leaf amf-set-id {
+        type string;
+        description "AMF Set ID";
+      }
+      
+      leaf amf-pointer {
+        type string;
+        description "AMF Pointer";
+      }
+    }
+
+    container metrics {
+      config false;
+      description "AMF operational metrics";
+      
+      leaf status {
+        type enumeration {
+          enum active;
+          enum warning;
+          enum error;
+        }
+        description "AMF operational status";
+      }
+      
+      leaf cpu-load {
+        type uint8 {
+          range "0..100";
+        }
+        description "CPU load percentage";
+      }
+      
+      leaf registered-ues {
+        type uint32;
+        description "Number of registered UEs";
+      }
+      
+      leaf active-sessions {
+        type uint32;
+        description "Number of active sessions";
+      }
+    }
+  }
+
+  rpc deregister-ue {
+    description "Deregister a UE from the network";
+    input {
+      leaf imsi {
+        type string {
+          pattern "[0-9]{15}";
+        }
+        mandatory true;
+        description "UE IMSI to deregister";
+      }
+    }
+    output {
+      leaf result {
+        type enumeration {
+          enum success;
+          enum failure;
+        }
+        description "Operation result";
+      }
+      leaf message {
+        type string;
+        description "Result message";
+      }
+    }
+  }
+}
